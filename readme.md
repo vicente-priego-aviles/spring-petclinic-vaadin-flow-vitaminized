@@ -102,3 +102,5 @@ The Vaadin Fusion Spring PetClinic sample application is released under version 
 [spring-petclinic-graphql]: https://github.com/spring-petclinic/spring-petclinic-graphql
 [spring-petclinic-kotlin]: https://github.com/spring-petclinic/spring-petclinic-kotlin
 [spring-petclinic-rest]: https://github.com/spring-petclinic/spring-petclinic-rest
+
+<!-- Test PR from feature/devin-changes branch -->
