@@ -32,30 +32,86 @@ import org.springframework.core.style.ToStringCreator;
 import org.springframework.samples.petclinic.backend.model.Person;
 
 /**
- * Simple JavaBean domain object representing an owner.
+ * JPA entity representing a pet owner in the veterinary clinic system.
+ * 
+ * <p>In the PetClinic domain model, an Owner is a client of the veterinary clinic
+ * who brings their pets for medical care. Each owner can have multiple pets registered
+ * under their account, and the clinic maintains their contact information for
+ * appointment scheduling and medical record correspondence.</p>
+ * 
+ * <p>This entity extends {@link Person} to inherit common personal attributes
+ * (firstName, lastName) and adds owner-specific contact details (address, city,
+ * telephone) along with a bidirectional one-to-many relationship with {@link Pet}.</p>
+ * 
+ * <p>The entity is mapped to the "owners" database table and uses eager fetching
+ * for pets to ensure pet data is always available when an owner is loaded,
+ * which is essential for the clinic's workflow where owner and pet information
+ * are typically displayed together.</p>
+ * 
+ * <h2>Validation Constraints</h2>
+ * <ul>
+ *   <li>Address, city, and telephone are required fields</li>
+ *   <li>Telephone must contain only digits (max 10 digits)</li>
+ * </ul>
+ * 
+ * <h2>Usage Example</h2>
+ * <pre>{@code
+ * Owner owner = new Owner();
+ * owner.setFirstName("John");
+ * owner.setLastName("Doe");
+ * owner.setAddress("123 Main St");
+ * owner.setCity("Springfield");
+ * owner.setTelephone("5551234567");
+ * 
+ * Pet pet = new Pet();
+ * pet.setName("Buddy");
+ * owner.addPet(pet);
+ * }</pre>
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Michael Isvy
+ * @see Person
+ * @see Pet
+ * @see OwnerRepository
  */
 @Entity
 @Table(name = "owners")
 public class Owner extends Person {
 
+	/**
+	 * The street address where the owner resides.
+	 * Used for correspondence and home visit scheduling if needed.
+	 */
 	@Column(name = "address")
 	@NotEmpty
 	private String address;
 
+	/**
+	 * The city where the owner resides.
+	 * Combined with address for complete location information.
+	 */
 	@Column(name = "city")
 	@NotEmpty
 	private String city;
 
+	/**
+	 * The owner's contact telephone number.
+	 * Must contain only numeric digits (up to 10) for standardized storage.
+	 * Used for appointment reminders and emergency contact.
+	 */
 	@Column(name = "telephone")
 	@NotEmpty
 	@Digits(fraction = 0, integer = 10)
 	private String telephone;
 
+	/**
+	 * Collection of pets owned by this owner.
+	 * Uses eager fetching since pet information is almost always needed
+	 * when displaying owner details in the clinic's UI.
+	 * CascadeType.ALL ensures pets are persisted/removed with their owner.
+	 */
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "owner", fetch = FetchType.EAGER)
 	private Set<Pet> pets;
 
@@ -83,6 +139,15 @@ public class Owner extends Person {
 		this.telephone = telephone;
 	}
 
+	/**
+	 * Returns the internal pet collection, initializing it if necessary.
+	 * 
+	 * <p>This method provides direct access to the underlying pet collection
+	 * for internal manipulation. It uses lazy initialization to avoid
+	 * NullPointerException when adding the first pet.</p>
+	 * 
+	 * @return the internal mutable set of pets, never null
+	 */
 	protected Set<Pet> getPetsInternal() {
 		if (this.pets == null) {
 			this.pets = new HashSet<>();
@@ -90,17 +155,45 @@ public class Owner extends Person {
 		return this.pets;
 	}
 
+	/**
+	 * Sets the internal pet collection directly.
+	 * 
+	 * <p>This method is primarily used by JPA for entity hydration.
+	 * Application code should use {@link #addPet(Pet)} instead.</p>
+	 * 
+	 * @param pets the set of pets to associate with this owner
+	 */
 	protected void setPetsInternal(Set<Pet> pets) {
 		this.pets = pets;
 	}
 
+	/**
+	 * Returns an unmodifiable list of pets owned by this owner, sorted alphabetically by name.
+	 * 
+	 * <p>The returned list is a defensive copy sorted by pet name (case-insensitive,
+	 * ascending order). This ensures consistent display order in the UI and prevents
+	 * external modification of the internal pet collection.</p>
+	 * 
+	 * @return an unmodifiable list of pets sorted by name, never null but may be empty
+	 */
 	public List<Pet> getPets() {
 		List<Pet> sortedPets = new ArrayList<>(getPetsInternal());
 		PropertyComparator.sort(sortedPets, new MutableSortDefinition("name", true, true));
 		return Collections.unmodifiableList(sortedPets);
 	}
 
+	/**
+	 * Associates a pet with this owner.
+	 * 
+	 * <p>This method establishes the bidirectional relationship between owner and pet.
+	 * New pets (not yet persisted) are added to the internal collection, while
+	 * existing pets only have their owner reference updated. This distinction
+	 * prevents duplicate entries when re-associating existing pets.</p>
+	 * 
+	 * @param pet the pet to add to this owner's collection; must not be null
+	 */
 	public void addPet(Pet pet) {
+		// Only add to collection if pet is new to avoid duplicates during re-association
 		if (pet.isNew()) {
 			getPetsInternal().add(pet);
 		}
@@ -108,20 +201,28 @@ public class Owner extends Person {
 	}
 
 	/**
-	 * Return the Pet with the given name, or null if none found for this Owner.
+	 * Finds a pet by name among this owner's pets.
 	 * 
-	 * @param name to test
-	 * @return true if pet name is already in use
+	 * <p>Performs a case-insensitive search through all pets, including
+	 * newly added pets that haven't been persisted yet.</p>
+	 * 
+	 * @param name the pet name to search for (case-insensitive)
+	 * @return the matching pet, or {@code null} if no pet with the given name exists
 	 */
 	public Pet getPet(String name) {
 		return getPet(name, false);
 	}
 
 	/**
-	 * Return the Pet with the given name, or null if none found for this Owner.
+	 * Finds a pet by name with optional filtering of new (unpersisted) pets.
 	 * 
-	 * @param name to test
-	 * @return true if pet name is already in use
+	 * <p>This overloaded method allows searching only among persisted pets,
+	 * which is useful when validating pet names during creation to avoid
+	 * conflicts with pets that are being added in the same transaction.</p>
+	 * 
+	 * @param name the pet name to search for (case-insensitive)
+	 * @param ignoreNew if {@code true}, excludes pets that haven't been persisted yet
+	 * @return the matching pet, or {@code null} if no matching pet is found
 	 */
 	public Pet getPet(String name, boolean ignoreNew) {
 		name = name.toLowerCase();
@@ -137,6 +238,14 @@ public class Owner extends Person {
 		return null;
 	}
 
+	/**
+	 * Returns a string representation of this owner for debugging purposes.
+	 * 
+	 * <p>Includes all relevant owner attributes: id, persistence state,
+	 * name, and contact information. Useful for logging and debugging.</p>
+	 * 
+	 * @return a formatted string containing the owner's key attributes
+	 */
 	@Override
 	public String toString() {
 		return new ToStringCreator(this)
