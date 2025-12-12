@@ -234,8 +234,8 @@ public class MedicalRecordFormView extends VerticalLayout implements BeforeEnter
         petTypeField.setValue(pet.getType().getName());
         ownerField.setValue(owner.getFirstName() + " " + owner.getLastName());
 
-        // Set vet items in the combo box
-        ComboBox<Vet> vetComboBox = (ComboBox<Vet>) ((FormLayout) getComponentAt(4))
+        // Set vet items in the combo box (recordForm is at index 3)
+        ComboBox<Vet> vetComboBox = (ComboBox<Vet>) ((FormLayout) getComponentAt(3))
                 .getChildren()
                 .filter(c -> c instanceof ComboBox)
                 .findFirst()
