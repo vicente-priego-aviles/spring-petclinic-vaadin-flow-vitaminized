@@ -703,19 +703,21 @@ public class AppointmentService {
 
     private void checkForConflicts(Appointment appointment, Integer excludeId) {
         Integer vetId = appointment.getVet().getId();
-        LocalDateTime startTime = appointment.getAppointmentDateTime()
+        LocalDateTime proposedStart = appointment.getAppointmentDateTime()
                 .minusMinutes(properties.getBufferMinutes());
-        LocalDateTime endTime = appointment.getEndDateTime()
+        LocalDateTime proposedEnd = appointment.getEndDateTime()
                 .plusMinutes(properties.getBufferMinutes());
 
-        List<Appointment> conflicts = appointmentRepository
-                .findConflictingAppointmentsWithLock(vetId, startTime, endTime, excludeId);
+        List<Appointment> potentialConflicts = appointmentRepository
+                .findConflictingAppointmentsWithLock(vetId, proposedStart, proposedEnd, excludeId);
 
-        if (!conflicts.isEmpty()) {
-            Appointment conflict = conflicts.get(0);
-            throw new AppointmentConflictException(
-                    "Time slot conflicts with existing appointment",
-                    conflict.getId(), appointment.getAppointmentDateTime(), vetId);
+        for (Appointment existing : potentialConflicts) {
+            LocalDateTime existingEnd = existing.getEndDateTime();
+            if (proposedStart.isBefore(existingEnd)) {
+                throw new AppointmentConflictException(
+                        "Time slot conflicts with existing appointment",
+                        existing.getId(), appointment.getAppointmentDateTime(), vetId);
+            }
         }
     }
 

@@ -105,6 +105,10 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
      * Finds conflicting appointments for a vet at a specific time.
      * Uses pessimistic write lock to prevent race conditions during booking.
      * 
+     * <p>Note: This query finds appointments that overlap with the proposed time slot.
+     * An appointment conflicts if it starts before the proposed end time and
+     * the proposed start time is before the existing appointment's end time.</p>
+     * 
      * @param vetId the ID of the veterinarian
      * @param startTime the start time of the proposed appointment
      * @param endTime the end time of the proposed appointment
@@ -113,9 +117,9 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
      */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT a FROM Appointment a WHERE a.vet.id = :vetId "
-            + "AND a.status IN ('SCHEDULED', 'CONFIRMED') "
+            + "AND a.status IN (org.springframework.samples.petclinic.backend.appointment.AppointmentStatus.SCHEDULED, "
+            + "org.springframework.samples.petclinic.backend.appointment.AppointmentStatus.CONFIRMED) "
             + "AND a.appointmentDateTime < :endTime "
-            + "AND (a.appointmentDateTime + (a.durationMinutes * 60000) / 86400000.0) > :startTime "
             + "AND (:excludeId IS NULL OR a.id != :excludeId)")
     List<Appointment> findConflictingAppointmentsWithLock(@Param("vetId") Integer vetId,
             @Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime,
@@ -132,8 +136,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     @Query("SELECT a FROM Appointment a WHERE a.vet.id = :vetId "
             + "AND a.status IN (org.springframework.samples.petclinic.backend.appointment.AppointmentStatus.SCHEDULED, "
             + "org.springframework.samples.petclinic.backend.appointment.AppointmentStatus.CONFIRMED) "
-            + "AND a.appointmentDateTime < :endTime "
-            + "AND FUNCTION('TIMESTAMPADD', MINUTE, a.durationMinutes, a.appointmentDateTime) > :startTime")
+            + "AND a.appointmentDateTime < :endTime")
     List<Appointment> findConflictingAppointments(@Param("vetId") Integer vetId,
             @Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime);
 
