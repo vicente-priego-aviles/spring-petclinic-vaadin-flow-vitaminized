@@ -24,6 +24,7 @@ import org.springframework.samples.petclinic.backend.owner.Pet;
 import org.springframework.samples.petclinic.backend.visit.Visit;
 import org.springframework.samples.petclinic.ui.util.FormUtil;
 import org.springframework.samples.petclinic.ui.view.MainContentLayout;
+import org.springframework.samples.petclinic.ui.view.medicalrecord.MedicalRecordsView;
 import org.springframework.samples.petclinic.ui.view.visit.VisitCreateView;
 
 @Route(value = "owners/:ownerId([0-9]+)", layout = MainContentLayout.class)
@@ -159,7 +160,16 @@ public class OwnerDetailsView extends VerticalLayout implements BeforeEnterObser
                         new RouteParameters(ownerIdParam, petIdParam));
             });
 
-            HorizontalLayout petButtons = new HorizontalLayout(editPetButton, addVisitButton);
+            Button medicalRecordsButton = new Button(getTranslation("medicalRecords"));
+            medicalRecordsButton.addClickListener(e -> {
+                RouteParam ownerIdParam = new RouteParam(OWNER_ID_ROUTE_PARAM,
+                        presenter.getOwner().getId().toString());
+                RouteParam petIdParam = new RouteParam("petId", pet.getId().toString());
+                UI.getCurrent().navigate(MedicalRecordsView.class,
+                        new RouteParameters(ownerIdParam, petIdParam));
+            });
+
+            HorizontalLayout petButtons = new HorizontalLayout(editPetButton, addVisitButton, medicalRecordsButton);
 
             VerticalLayout visitsContainer = new VerticalLayout(petVisitsGrid, petButtons);
             visitsContainer.addClassName("visits");
