@@ -61,3 +61,48 @@ INSERT INTO medical_records VALUES (default, 7, 5, '2023-01-15', 'Respiratory in
 INSERT INTO medical_records VALUES (default, 7, 5, '2023-01-29', 'Follow-up: Respiratory infection resolved', 'Symptoms cleared, treatment completed successfully', NULL, NULL, 'Full recovery. No further treatment needed.');
 INSERT INTO medical_records VALUES (default, 8, 6, '2023-02-14', 'Gastrointestinal upset - vomiting and diarrhea', 'Bland diet and probiotics recommended', 'Metronidazole 125mg', '2023-02-21', 'Likely dietary indiscretion. Monitor food intake closely.');
 INSERT INTO medical_records VALUES (default, 9, 1, '2023-04-05', 'Wing feather damage - broken flight feathers', 'Feathers trimmed, nutritional supplements prescribed', 'Calcium supplement', '2023-05-05', 'Bird is otherwise healthy. Feathers should regrow in 4-6 weeks.');
+
+INSERT INTO vet_schedules VALUES (default, 1, 'MONDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 1, 'TUESDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 1, 'WEDNESDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 1, 'THURSDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 1, 'FRIDAY', '08:00:00', '16:00:00', TRUE, '12:00:00', '13:00:00', 6);
+INSERT INTO vet_schedules VALUES (default, 2, 'MONDAY', '09:00:00', '17:00:00', TRUE, '12:30:00', '13:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 2, 'TUESDAY', '09:00:00', '17:00:00', TRUE, '12:30:00', '13:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 2, 'WEDNESDAY', '09:00:00', '17:00:00', TRUE, '12:30:00', '13:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 2, 'THURSDAY', '09:00:00', '17:00:00', TRUE, '12:30:00', '13:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 2, 'FRIDAY', '09:00:00', '17:00:00', TRUE, '12:30:00', '13:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 3, 'MONDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 10);
+INSERT INTO vet_schedules VALUES (default, 3, 'TUESDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 10);
+INSERT INTO vet_schedules VALUES (default, 3, 'WEDNESDAY', '08:00:00', '14:00:00', TRUE, NULL, NULL, 5);
+INSERT INTO vet_schedules VALUES (default, 3, 'THURSDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 10);
+INSERT INTO vet_schedules VALUES (default, 3, 'FRIDAY', '08:00:00', '18:00:00', TRUE, '12:00:00', '13:00:00', 10);
+INSERT INTO vet_schedules VALUES (default, 4, 'TUESDAY', '10:00:00', '19:00:00', TRUE, '14:00:00', '15:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 4, 'WEDNESDAY', '10:00:00', '19:00:00', TRUE, '14:00:00', '15:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 4, 'THURSDAY', '10:00:00', '19:00:00', TRUE, '14:00:00', '15:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 4, 'FRIDAY', '10:00:00', '19:00:00', TRUE, '14:00:00', '15:00:00', 8);
+INSERT INTO vet_schedules VALUES (default, 4, 'SATURDAY', '09:00:00', '14:00:00', TRUE, NULL, NULL, 5);
+INSERT INTO vet_schedules VALUES (default, 5, 'MONDAY', '08:00:00', '16:00:00', TRUE, '12:00:00', '12:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 5, 'WEDNESDAY', '08:00:00', '16:00:00', TRUE, '12:00:00', '12:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 5, 'FRIDAY', '08:00:00', '16:00:00', TRUE, '12:00:00', '12:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 6, 'MONDAY', '07:00:00', '15:00:00', TRUE, '11:00:00', '11:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 6, 'TUESDAY', '07:00:00', '15:00:00', TRUE, '11:00:00', '11:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 6, 'WEDNESDAY', '07:00:00', '15:00:00', TRUE, '11:00:00', '11:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 6, 'THURSDAY', '07:00:00', '15:00:00', TRUE, '11:00:00', '11:30:00', 8);
+INSERT INTO vet_schedules VALUES (default, 6, 'FRIDAY', '07:00:00', '15:00:00', TRUE, '11:00:00', '11:30:00', 8);
+
+INSERT INTO vet_unavailability VALUES (default, 1, '2025-12-24 00:00:00', '2025-12-26 23:59:59', 'Christmas Holiday', 'VACATION', TRUE, FALSE, NULL);
+INSERT INTO vet_unavailability VALUES (default, 2, '2025-12-31 00:00:00', '2026-01-02 23:59:59', 'New Year Holiday', 'VACATION', TRUE, FALSE, NULL);
+INSERT INTO vet_unavailability VALUES (default, 3, '2026-01-15 09:00:00', '2026-01-17 18:00:00', 'Veterinary Conference', 'CONFERENCE', FALSE, FALSE, NULL);
+INSERT INTO vet_unavailability VALUES (default, 4, '2025-12-20 00:00:00', '2025-12-20 23:59:59', 'Personal day', 'PERSONAL', TRUE, FALSE, NULL);
+
+INSERT INTO appointments VALUES (default, 1, 1, '2025-12-15 09:00:00', 30, 'CHECKUP', 'SCHEDULED', 'Annual wellness checkup', 'Please check ears as well', NULL, '2025-12-10 10:00:00', '2025-12-10 10:00:00', NULL, FALSE, NULL, NULL, FALSE, FALSE, 0);
+INSERT INTO appointments VALUES (default, 2, 2, '2025-12-15 10:00:00', 15, 'VACCINATION', 'CONFIRMED', 'Rabies vaccination booster', NULL, NULL, '2025-12-08 14:30:00', '2025-12-09 09:00:00', NULL, FALSE, NULL, NULL, FALSE, TRUE, 0);
+INSERT INTO appointments VALUES (default, 3, 3, '2025-12-16 11:00:00', 120, 'SURGERY', 'SCHEDULED', 'Dental surgery - tooth extraction', 'Dog has been fasting since last night', NULL, '2025-12-05 16:00:00', '2025-12-05 16:00:00', NULL, FALSE, NULL, NULL, FALSE, FALSE, 0);
+INSERT INTO appointments VALUES (default, 4, 4, '2025-12-16 14:00:00', 30, 'CONSULTATION', 'SCHEDULED', 'Discuss diet and weight management', 'Concerned about weight gain', NULL, '2025-12-10 11:00:00', '2025-12-10 11:00:00', NULL, FALSE, NULL, NULL, FALSE, FALSE, 0);
+INSERT INTO appointments VALUES (default, 7, 5, '2025-12-17 08:30:00', 30, 'CHECKUP', 'CONFIRMED', 'Post-surgery follow-up', NULL, 'Recovery progressing well', '2025-12-01 09:00:00', '2025-12-02 10:00:00', NULL, FALSE, NULL, NULL, TRUE, TRUE, 0);
+INSERT INTO appointments VALUES (default, 8, 6, '2025-12-17 09:00:00', 45, 'EMERGENCY', 'COMPLETED', 'Sudden lethargy and loss of appetite', 'Started yesterday evening', 'Prescribed antibiotics, follow up in 1 week', '2025-12-11 07:00:00', '2025-12-11 10:30:00', NULL, FALSE, NULL, NULL, TRUE, TRUE, 0);
+INSERT INTO appointments VALUES (default, 9, 1, '2025-12-18 10:00:00', 30, 'CHECKUP', 'CANCELLED', 'Routine wing examination', NULL, NULL, '2025-12-06 12:00:00', '2025-12-10 08:00:00', 'Owner rescheduled due to travel', FALSE, NULL, NULL, FALSE, FALSE, 0);
+INSERT INTO appointments VALUES (default, 10, 2, '2025-12-18 11:00:00', 30, 'VACCINATION', 'SCHEDULED', 'Annual vaccinations', 'First time at this clinic', NULL, '2025-12-11 15:00:00', '2025-12-11 15:00:00', NULL, FALSE, NULL, NULL, FALSE, FALSE, 0);
+INSERT INTO appointments VALUES (default, 11, 3, '2025-12-19 09:00:00', 20, 'FOLLOW_UP', 'SCHEDULED', 'Check healing progress', NULL, NULL, '2025-12-10 14:00:00', '2025-12-10 14:00:00', NULL, FALSE, NULL, NULL, FALSE, FALSE, 0);
+INSERT INTO appointments VALUES (default, 12, 4, '2025-12-19 15:00:00', 30, 'CONSULTATION', 'WAITLISTED', 'Skin allergy consultation', 'Has been scratching a lot lately', NULL, '2025-12-11 16:00:00', '2025-12-11 16:00:00', NULL, FALSE, NULL, NULL, FALSE, FALSE, 0);
