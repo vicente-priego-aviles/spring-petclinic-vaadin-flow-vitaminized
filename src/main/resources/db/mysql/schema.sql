@@ -53,3 +53,19 @@ CREATE TABLE IF NOT EXISTS visits (
   description VARCHAR(255),
   FOREIGN KEY (pet_id) REFERENCES pets(id)
 ) engine=InnoDB;
+
+CREATE TABLE IF NOT EXISTS medical_records (
+  id INT(4) UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  pet_id INT(4) UNSIGNED NOT NULL,
+  vet_id INT(4) UNSIGNED NOT NULL,
+  record_date DATE NOT NULL,
+  diagnosis VARCHAR(500) NOT NULL,
+  treatment VARCHAR(1000) NOT NULL,
+  prescribed_medication VARCHAR(255),
+  follow_up_date DATE,
+  notes VARCHAR(2000),
+  INDEX(pet_id),
+  INDEX(vet_id),
+  FOREIGN KEY (pet_id) REFERENCES pets(id),
+  FOREIGN KEY (vet_id) REFERENCES vets(id)
+) engine=InnoDB;
