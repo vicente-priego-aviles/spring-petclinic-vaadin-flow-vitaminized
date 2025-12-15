@@ -65,6 +65,7 @@ public class AppointmentCalendarView extends VerticalLayout {
     private Div calendarContainer;
     private Grid<Appointment> appointmentGrid;
     private List<Appointment> currentAppointments;
+    private List<Appointment> filteredAppointments;
 
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("MMM d, yyyy");
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
@@ -245,7 +246,6 @@ public class AppointmentCalendarView extends VerticalLayout {
     private void loadAppointments() {
         currentAppointments = presenter.loadAppointmentsForMonth(
                 currentMonth.getYear(), currentMonth.getMonthValue());
-        updateCalendarDisplay();
         applyFilters();
     }
 
@@ -259,7 +259,9 @@ public class AppointmentCalendarView extends VerticalLayout {
             filtered = presenter.filterByStatus(filtered, statusFilter.getValue());
         }
 
-        appointmentGrid.setItems(filtered);
+        filteredAppointments = filtered;
+        appointmentGrid.setItems(filteredAppointments);
+        updateCalendarDisplay();
     }
 
     private void updateCalendarDisplay() {
@@ -293,7 +295,9 @@ public class AppointmentCalendarView extends VerticalLayout {
             calendarGrid.add(createEmptyDayCell());
         }
 
-        Map<LocalDate, List<Appointment>> appointmentsByDate = currentAppointments.stream()
+        List<Appointment> appointmentsToDisplay = filteredAppointments != null 
+                ? filteredAppointments : currentAppointments;
+        Map<LocalDate, List<Appointment>> appointmentsByDate = appointmentsToDisplay.stream()
                 .collect(Collectors.groupingBy(a -> a.getAppointmentDateTime().toLocalDate()));
 
         for (int day = 1; day <= currentMonth.lengthOfMonth(); day++) {
