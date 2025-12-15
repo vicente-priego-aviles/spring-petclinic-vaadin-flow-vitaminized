@@ -16,6 +16,7 @@ import com.vaadin.flow.router.RouteConfiguration;
 import com.vaadin.flow.router.RouterLink;
 import org.springframework.samples.petclinic.ui.view.ErrorView;
 import org.springframework.samples.petclinic.ui.view.WelcomeView;
+import org.springframework.samples.petclinic.ui.view.appointment.AppointmentCalendarView;
 import org.springframework.samples.petclinic.ui.view.owner.OwnersFindView;
 import org.springframework.samples.petclinic.ui.view.vet.VetsView;
 
@@ -65,6 +66,7 @@ public class MainLayout extends AppLayout {
 				new Tab(createRouterLink("home", VaadinIcon.HOME, WelcomeView.class)),
 				new Tab(createRouterLink("findOwners", VaadinIcon.SEARCH, OwnersFindView.class)),
 				new Tab(createRouterLink("veterinarians", VaadinIcon.LIST, VetsView.class)),
+				new Tab(createRouterLink("appointments", VaadinIcon.CALENDAR, AppointmentCalendarView.class)),
 				new Tab(createRouterLink("error", VaadinIcon.WARNING, ErrorView.class))
 		};
 	}
