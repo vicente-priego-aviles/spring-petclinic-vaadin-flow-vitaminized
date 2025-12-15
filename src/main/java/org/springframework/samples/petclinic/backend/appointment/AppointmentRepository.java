@@ -25,15 +25,15 @@ import jakarta.persistence.LockModeType;
 
 /**
  * Repository interface for {@link Appointment} entity operations.
- * 
+ *
  * <p>Provides CRUD operations and custom queries for appointment management,
  * including finding appointments by various criteria, checking for conflicts,
  * and generating statistics.</p>
- * 
+ *
  * <h2>Concurrency Control</h2>
  * <p>Some methods use pessimistic locking to prevent race conditions when
  * checking for conflicting appointments during booking.</p>
- * 
+ *
  * @author PetClinic Contributors
  * @see Appointment
  * @see AppointmentService
@@ -44,7 +44,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     /**
      * Finds all appointments for a specific pet, ordered by date descending.
      * Uses LEFT JOIN FETCH to avoid N+1 query problems.
-     * 
+     *
      * @param petId the ID of the pet
      * @return list of appointments for the pet
      */
@@ -55,7 +55,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     /**
      * Finds all appointments for a specific veterinarian, ordered by date descending.
      * Uses LEFT JOIN FETCH to avoid N+1 query problems.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @return list of appointments for the vet
      */
@@ -65,7 +65,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds all appointments within a date range.
-     * 
+     *
      * @param startDate the start of the date range
      * @param endDate the end of the date range
      * @return list of appointments within the range
@@ -78,7 +78,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds all appointments with a specific status.
-     * 
+     *
      * @param status the appointment status
      * @return list of appointments with the given status
      */
@@ -88,7 +88,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds all appointments for a vet within a date range.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param startDate the start of the date range
      * @param endDate the end of the date range
@@ -104,11 +104,11 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     /**
      * Finds conflicting appointments for a vet at a specific time.
      * Uses pessimistic write lock to prevent race conditions during booking.
-     * 
+     *
      * <p>Note: This query finds appointments that overlap with the proposed time slot.
      * An appointment conflicts if it starts before the proposed end time and
      * the proposed start time is before the existing appointment's end time.</p>
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param startTime the start time of the proposed appointment
      * @param endTime the end time of the proposed appointment
@@ -127,7 +127,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds conflicting appointments for a vet at a specific time (without lock).
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param startTime the start time of the proposed appointment
      * @param endTime the end time of the proposed appointment
@@ -142,7 +142,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Counts active appointments for a vet on a specific date.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param startOfDay the start of the day
      * @param endOfDay the end of the day
@@ -157,7 +157,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds appointments that need reminders (24 hours before).
-     * 
+     *
      * @param reminderTime the time threshold for reminders
      * @param endTime the end time threshold
      * @return list of appointments needing reminders
@@ -172,7 +172,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds waitlisted appointments for a specific vet.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @return list of waitlisted appointments
      */
@@ -184,7 +184,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds all waitlisted appointments ordered by creation date.
-     * 
+     *
      * @return list of waitlisted appointments
      */
     @Query("SELECT a FROM Appointment a LEFT JOIN FETCH a.vet LEFT JOIN FETCH a.pet p "
@@ -194,7 +194,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Counts appointments by type for statistics.
-     * 
+     *
      * @return list of Object arrays with [AppointmentType, count]
      */
     @Query("SELECT a.appointmentType, COUNT(a) FROM Appointment a GROUP BY a.appointmentType")
@@ -202,7 +202,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Counts appointments per vet for statistics.
-     * 
+     *
      * @return list of Object arrays with [vetId, vetFirstName, vetLastName, count]
      */
     @Query("SELECT a.vet.id, a.vet.firstName, a.vet.lastName, COUNT(a) FROM Appointment a "
@@ -211,7 +211,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds recurring appointments by parent appointment ID.
-     * 
+     *
      * @param parentId the ID of the parent appointment
      * @return list of recurring appointments
      */
@@ -221,7 +221,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds an appointment by ID with pessimistic lock for updates.
-     * 
+     *
      * @param id the appointment ID
      * @return the appointment if found
      */
@@ -231,7 +231,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds all appointments for a pet with a specific status.
-     * 
+     *
      * @param petId the ID of the pet
      * @param status the appointment status
      * @return list of appointments
@@ -243,7 +243,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     /**
      * Finds upcoming appointments for a pet (scheduled or confirmed).
-     * 
+     *
      * @param petId the ID of the pet
      * @param fromDate the date from which to search
      * @return list of upcoming appointments

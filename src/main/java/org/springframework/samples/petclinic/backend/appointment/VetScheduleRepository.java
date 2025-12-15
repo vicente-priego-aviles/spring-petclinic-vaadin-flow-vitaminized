@@ -23,10 +23,10 @@ import org.springframework.stereotype.Repository;
 
 /**
  * Repository interface for {@link VetSchedule} entity operations.
- * 
+ *
  * <p>Provides CRUD operations and custom queries for managing veterinarian
  * working schedules, including finding schedules by vet and day of week.</p>
- * 
+ *
  * @author PetClinic Contributors
  * @see VetSchedule
  * @see AppointmentService
@@ -36,7 +36,7 @@ public interface VetScheduleRepository extends JpaRepository<VetSchedule, Intege
 
     /**
      * Finds all schedules for a specific veterinarian.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @return list of schedules for the vet
      */
@@ -46,7 +46,7 @@ public interface VetScheduleRepository extends JpaRepository<VetSchedule, Intege
 
     /**
      * Finds all active schedules for a specific veterinarian.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @return list of active schedules for the vet
      */
@@ -56,7 +56,7 @@ public interface VetScheduleRepository extends JpaRepository<VetSchedule, Intege
 
     /**
      * Finds the schedule for a specific vet on a specific day of week.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param dayOfWeek the day of week
      * @return the schedule if found
@@ -68,7 +68,7 @@ public interface VetScheduleRepository extends JpaRepository<VetSchedule, Intege
 
     /**
      * Finds the active schedule for a specific vet on a specific day of week.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param dayOfWeek the day of week
      * @return the active schedule if found
@@ -80,7 +80,7 @@ public interface VetScheduleRepository extends JpaRepository<VetSchedule, Intege
 
     /**
      * Finds all vets who work on a specific day of week.
-     * 
+     *
      * @param dayOfWeek the day of week
      * @return list of schedules for vets working on that day
      */
@@ -90,7 +90,7 @@ public interface VetScheduleRepository extends JpaRepository<VetSchedule, Intege
 
     /**
      * Checks if a vet has any active schedules.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @return true if the vet has active schedules
      */
@@ -99,14 +99,14 @@ public interface VetScheduleRepository extends JpaRepository<VetSchedule, Intege
 
     /**
      * Deletes all schedules for a specific veterinarian.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      */
     void deleteByVetId(@Param("vetId") Integer vetId);
 
     /**
      * Finds all schedules with their vets loaded.
-     * 
+     *
      * @return list of all schedules
      */
     @Query("SELECT vs FROM VetSchedule vs LEFT JOIN FETCH vs.vet ORDER BY vs.vet.lastName, vs.dayOfWeek")

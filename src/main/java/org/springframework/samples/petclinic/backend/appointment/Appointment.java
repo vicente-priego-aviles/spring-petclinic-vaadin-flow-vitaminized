@@ -37,11 +37,11 @@ import org.springframework.samples.petclinic.backend.vet.Vet;
 
 /**
  * JPA entity representing a veterinary appointment in the clinic scheduling system.
- * 
+ *
  * <p>An appointment represents a scheduled visit between a pet and a veterinarian.
  * It tracks the appointment details including date/time, type, status, and any
  * notes from both the owner and the veterinarian.</p>
- * 
+ *
  * <h2>Business Rules</h2>
  * <ul>
  *   <li>Appointments must be at least 2 hours in the future</li>
@@ -51,11 +51,11 @@ import org.springframework.samples.petclinic.backend.vet.Vet;
  *   <li>Cancelled appointments cannot be confirmed again</li>
  *   <li>Completed appointments cannot be modified</li>
  * </ul>
- * 
+ *
  * <h2>Concurrency Control</h2>
  * <p>This entity uses optimistic locking via the {@code version} field to prevent
  * concurrent modifications and handle race conditions in double-booking scenarios.</p>
- * 
+ *
  * @author PetClinic Contributors
  * @see AppointmentType
  * @see AppointmentStatus
@@ -170,7 +170,7 @@ public class Appointment extends BaseEntity {
 
     /**
      * Calculates the end time of the appointment based on start time and duration.
-     * 
+     *
      * @return the end date/time of the appointment
      */
     public LocalDateTime getEndDateTime() {
@@ -183,7 +183,7 @@ public class Appointment extends BaseEntity {
     /**
      * Checks if this appointment conflicts with another appointment.
      * Two appointments conflict if they overlap in time for the same vet.
-     * 
+     *
      * @param other the other appointment to check against
      * @return true if there is a conflict, false otherwise
      */
@@ -201,7 +201,7 @@ public class Appointment extends BaseEntity {
 
     /**
      * Checks if this appointment can be modified based on its current status.
-     * 
+     *
      * @return true if the appointment can be modified, false otherwise
      */
     public boolean canBeModified() {
@@ -210,7 +210,7 @@ public class Appointment extends BaseEntity {
 
     /**
      * Checks if this appointment can be cancelled.
-     * 
+     *
      * @return true if the appointment can be cancelled, false otherwise
      */
     public boolean canBeCancelled() {
@@ -219,7 +219,7 @@ public class Appointment extends BaseEntity {
 
     /**
      * Checks if this appointment can be rescheduled.
-     * 
+     *
      * @return true if the appointment can be rescheduled, false otherwise
      */
     public boolean canBeRescheduled() {
@@ -228,7 +228,7 @@ public class Appointment extends BaseEntity {
 
     /**
      * Converts the appointment date/time to a specific timezone.
-     * 
+     *
      * @param zoneId the target timezone
      * @return the appointment date/time in the specified timezone
      */

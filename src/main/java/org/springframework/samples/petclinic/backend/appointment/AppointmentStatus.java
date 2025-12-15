@@ -15,11 +15,11 @@ package org.springframework.samples.petclinic.backend.appointment;
 
 /**
  * Enumeration representing the lifecycle status of an appointment.
- * 
+ *
  * <p>Appointments progress through various states from initial scheduling
  * to completion or cancellation. The status determines what actions can
  * be performed on an appointment.</p>
- * 
+ *
  * <h2>Status Transitions</h2>
  * <ul>
  *   <li>SCHEDULED → CONFIRMED, CANCELLED</li>
@@ -29,7 +29,7 @@ package org.springframework.samples.petclinic.backend.appointment;
  *   <li>NO_SHOW → (terminal state)</li>
  *   <li>WAITLISTED → SCHEDULED, CANCELLED</li>
  * </ul>
- * 
+ *
  * @author PetClinic Contributors
  * @see Appointment
  */
@@ -91,7 +91,7 @@ public enum AppointmentStatus {
 
     /**
      * Returns the human-readable display name for this status.
-     * 
+     *
      * @return the display name
      */
     public String getDisplayName() {
@@ -100,7 +100,7 @@ public enum AppointmentStatus {
 
     /**
      * Returns the color code (hex) for visual representation in the UI.
-     * 
+     *
      * @return the hex color code
      */
     public String getColorCode() {
@@ -109,7 +109,7 @@ public enum AppointmentStatus {
 
     /**
      * Indicates whether an appointment with this status can be rescheduled.
-     * 
+     *
      * @return true if rescheduling is allowed, false otherwise
      */
     public boolean canReschedule() {
@@ -118,7 +118,7 @@ public enum AppointmentStatus {
 
     /**
      * Indicates whether an appointment with this status can be cancelled.
-     * 
+     *
      * @return true if cancellation is allowed, false otherwise
      */
     public boolean canCancel() {
@@ -128,7 +128,7 @@ public enum AppointmentStatus {
     /**
      * Checks if this status represents a terminal state.
      * Terminal states cannot transition to other states.
-     * 
+     *
      * @return true if this is a terminal state, false otherwise
      */
     public boolean isTerminal() {
@@ -138,7 +138,7 @@ public enum AppointmentStatus {
     /**
      * Checks if this status represents an active appointment.
      * Active appointments are those that are expected to occur.
-     * 
+     *
      * @return true if the appointment is active, false otherwise
      */
     public boolean isActive() {

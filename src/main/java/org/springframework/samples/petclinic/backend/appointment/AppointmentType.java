@@ -15,11 +15,11 @@ package org.springframework.samples.petclinic.backend.appointment;
 
 /**
  * Enumeration representing the different types of veterinary appointments.
- * 
+ *
  * <p>Each appointment type has an associated default duration and may require
  * specific veterinary specialties. The type determines the nature of the visit
  * and helps in scheduling appropriate time slots.</p>
- * 
+ *
  * @author PetClinic Contributors
  * @see Appointment
  */
@@ -88,7 +88,7 @@ public enum AppointmentType {
 
     /**
      * Returns the human-readable display name for this appointment type.
-     * 
+     *
      * @return the display name
      */
     public String getDisplayName() {
@@ -97,7 +97,7 @@ public enum AppointmentType {
 
     /**
      * Returns the default duration in minutes for this appointment type.
-     * 
+     *
      * @return the default duration in minutes
      */
     public int getDefaultDurationMinutes() {
@@ -107,7 +107,7 @@ public enum AppointmentType {
     /**
      * Indicates whether this appointment type requires a veterinarian
      * with a specific specialty.
-     * 
+     *
      * @return true if a specialty is required, false otherwise
      */
     public boolean isRequiresSpecialty() {

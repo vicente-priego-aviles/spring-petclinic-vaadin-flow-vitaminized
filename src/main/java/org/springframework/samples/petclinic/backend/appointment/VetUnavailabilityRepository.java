@@ -22,10 +22,10 @@ import org.springframework.stereotype.Repository;
 
 /**
  * Repository interface for {@link VetUnavailability} entity operations.
- * 
+ *
  * <p>Provides CRUD operations and custom queries for managing veterinarian
  * unavailability periods such as vacations, sick leave, and conferences.</p>
- * 
+ *
  * @author PetClinic Contributors
  * @see VetUnavailability
  * @see AppointmentService
@@ -35,7 +35,7 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Finds all unavailability periods for a specific veterinarian.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @return list of unavailability periods for the vet
      */
@@ -45,7 +45,7 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Finds unavailability periods for a vet within a date range.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param startDate the start of the date range
      * @param endDate the end of the date range
@@ -59,7 +59,7 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Checks if a vet is unavailable at a specific date/time.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param dateTime the date/time to check
      * @return list of unavailability periods covering the date/time
@@ -71,7 +71,7 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Checks if a vet has any unavailability overlapping with a time range.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param startTime the start of the time range
      * @param endTime the end of the time range
@@ -84,7 +84,7 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Finds all upcoming unavailability periods for a vet.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param fromDate the date from which to search
      * @return list of upcoming unavailability periods
@@ -96,7 +96,7 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Finds all unavailability periods of a specific type for a vet.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      * @param type the unavailability type
      * @return list of unavailability periods of the given type
@@ -108,7 +108,7 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Finds all current unavailability periods (ongoing right now).
-     * 
+     *
      * @param currentTime the current date/time
      * @return list of current unavailability periods
      */
@@ -118,14 +118,14 @@ public interface VetUnavailabilityRepository extends JpaRepository<VetUnavailabi
 
     /**
      * Deletes all unavailability periods for a specific veterinarian.
-     * 
+     *
      * @param vetId the ID of the veterinarian
      */
     void deleteByVetId(@Param("vetId") Integer vetId);
 
     /**
      * Finds all unavailability periods within a date range (all vets).
-     * 
+     *
      * @param startDate the start of the date range
      * @param endDate the end of the date range
      * @return list of unavailability periods within the range

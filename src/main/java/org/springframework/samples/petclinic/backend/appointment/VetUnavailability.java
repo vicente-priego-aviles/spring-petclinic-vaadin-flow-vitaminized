@@ -29,19 +29,19 @@ import org.springframework.samples.petclinic.backend.vet.Vet;
 
 /**
  * JPA entity representing a period when a veterinarian is unavailable.
- * 
+ *
  * <p>This entity tracks planned and unplanned absences such as vacations,
  * sick leave, conferences, and other periods when a vet cannot see patients.
  * The unavailability periods are used to prevent appointment scheduling
  * during these times.</p>
- * 
+ *
  * <h2>Business Rules</h2>
  * <ul>
  *   <li>Start date/time must be before end date/time</li>
  *   <li>Unavailability periods can span multiple days</li>
  *   <li>Existing appointments during unavailability should be rescheduled</li>
  * </ul>
- * 
+ *
  * @author PetClinic Contributors
  * @see Vet
  * @see UnavailabilityType
@@ -92,7 +92,7 @@ public class VetUnavailability extends BaseEntity {
 
     /**
      * Validates that the start date/time is before the end date/time.
-     * 
+     *
      * @return true if start is before end, false otherwise
      */
     @AssertTrue(message = "Start date/time must be before end date/time")
@@ -105,7 +105,7 @@ public class VetUnavailability extends BaseEntity {
 
     /**
      * Checks if a given date/time falls within this unavailability period.
-     * 
+     *
      * @param dateTime the date/time to check
      * @return true if the date/time is within the unavailability period
      */
@@ -118,7 +118,7 @@ public class VetUnavailability extends BaseEntity {
 
     /**
      * Checks if this unavailability period overlaps with a given time range.
-     * 
+     *
      * @param start the start of the time range
      * @param end the end of the time range
      * @return true if there is an overlap, false otherwise
@@ -132,7 +132,7 @@ public class VetUnavailability extends BaseEntity {
 
     /**
      * Calculates the duration of this unavailability period in hours.
-     * 
+     *
      * @return the duration in hours
      */
     public long getDurationHours() {

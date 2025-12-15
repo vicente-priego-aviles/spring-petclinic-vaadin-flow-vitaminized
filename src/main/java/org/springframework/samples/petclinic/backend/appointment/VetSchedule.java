@@ -30,18 +30,18 @@ import org.springframework.samples.petclinic.backend.vet.Vet;
 
 /**
  * JPA entity representing a veterinarian's regular working schedule.
- * 
+ *
  * <p>Each VetSchedule entry defines the working hours for a specific day of the week.
  * A vet can have multiple schedule entries, one for each working day. The schedule
  * is used to determine available time slots for appointment booking.</p>
- * 
+ *
  * <h2>Business Rules</h2>
  * <ul>
  *   <li>Start time must be before end time</li>
  *   <li>A vet can have at most one schedule entry per day of week</li>
  *   <li>Inactive schedules are not considered for availability</li>
  * </ul>
- * 
+ *
  * @author PetClinic Contributors
  * @see Vet
  * @see VetScheduleRepository
@@ -92,7 +92,7 @@ public class VetSchedule extends BaseEntity {
 
     /**
      * Validates that the start time is before the end time.
-     * 
+     *
      * @return true if start time is before end time, false otherwise
      */
     @AssertTrue(message = "Start time must be before end time")
@@ -105,7 +105,7 @@ public class VetSchedule extends BaseEntity {
 
     /**
      * Validates that the break time range is valid if specified.
-     * 
+     *
      * @return true if break times are valid, false otherwise
      */
     @AssertTrue(message = "Break start time must be before break end time")
@@ -118,7 +118,7 @@ public class VetSchedule extends BaseEntity {
 
     /**
      * Checks if a given time falls within the working hours of this schedule.
-     * 
+     *
      * @param time the time to check
      * @return true if the time is within working hours, false otherwise
      */
@@ -139,14 +139,14 @@ public class VetSchedule extends BaseEntity {
 
     /**
      * Calculates the total working minutes for this schedule entry.
-     * 
+     *
      * @return the total working minutes excluding break time
      */
     public int getTotalWorkingMinutes() {
         if (startTime == null || endTime == null) {
             return 0;
         }
-        int totalMinutes = (endTime.getHour() * 60 + endTime.getMinute()) 
+        int totalMinutes = (endTime.getHour() * 60 + endTime.getMinute())
                 - (startTime.getHour() * 60 + startTime.getMinute());
         if (breakStartTime != null && breakEndTime != null) {
             int breakMinutes = (breakEndTime.getHour() * 60 + breakEndTime.getMinute())

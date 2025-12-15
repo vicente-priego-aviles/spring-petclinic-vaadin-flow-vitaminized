@@ -15,10 +15,10 @@ package org.springframework.samples.petclinic.backend.appointment;
 
 /**
  * Enumeration representing the reasons for a veterinarian's unavailability.
- * 
+ *
  * <p>This enum is used to categorize periods when a vet is not available
  * for appointments, such as vacations, sick leave, or conferences.</p>
- * 
+ *
  * @author PetClinic Contributors
  * @see VetUnavailability
  */
@@ -74,7 +74,7 @@ public enum UnavailabilityType {
 
     /**
      * Returns the human-readable display name for this unavailability type.
-     * 
+     *
      * @return the display name
      */
     public String getDisplayName() {
@@ -83,7 +83,7 @@ public enum UnavailabilityType {
 
     /**
      * Returns the color code (hex) for visual representation in the UI.
-     * 
+     *
      * @return the hex color code
      */
     public String getColorCode() {
