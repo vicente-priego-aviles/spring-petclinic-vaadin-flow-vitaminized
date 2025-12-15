@@ -18,7 +18,9 @@ package org.springframework.samples.petclinic;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+import org.springframework.samples.petclinic.backend.appointment.AppointmentProperties;
 
 import com.vaadin.flow.component.dependency.NpmPackage;
 import com.vaadin.flow.component.page.AppShellConfigurator;
@@ -29,6 +31,7 @@ import com.vaadin.flow.theme.Theme;
  * PetClinic Spring Boot Application.
  */
 @SpringBootApplication
+@EnableConfigurationProperties(AppointmentProperties.class)
 @Theme("petclinic")
 @PWA(name = "Pet Clinic", shortName = "Pet Clinic", offlineResources = { "icons/icon.png" })
 @NpmPackage(value = "line-awesome", version = "1.3.0")

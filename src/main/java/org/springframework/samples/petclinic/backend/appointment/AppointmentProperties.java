@@ -17,7 +17,6 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.stereotype.Component;
 
 /**
  * Configuration properties for the appointment scheduling system.
@@ -36,7 +35,6 @@ import org.springframework.stereotype.Component;
  * @author PetClinic Contributors
  * @see AppointmentService
  */
-@Component
 @ConfigurationProperties(prefix = "petclinic.appointment")
 public class AppointmentProperties {
 
